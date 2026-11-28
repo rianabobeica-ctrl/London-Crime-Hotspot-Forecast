@@ -1,0 +1,157 @@
+{
+  "study_area": "Central London (250m grid)",
+  "hotspot_definition": "more than 43 crimes in a cell/month",
+  "hotspot_quantile": 0.8,
+  "months": {
+    "train": [
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08"
+    ],
+    "validation": [
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02"
+    ],
+    "test": [
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ]
+  },
+  "n_cells": 238,
+  "model": "Logistic regression",
+  "threshold": 0.8000000000000002,
+  "validation_leaderboard": [
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.992030280310862,
+      "pr_auc": 0.9685440537390045,
+      "f1@0.50": 0.8685121107266436,
+      "capture_top_20pct": 0.650066292945035
+    },
+    {
+      "model": "Random forest",
+      "roc_auc": 0.9914126518061505,
+      "pr_auc": 0.9665744515710203,
+      "f1@0.50": 0.88,
+      "capture_top_20pct": 0.6523225791444721
+    },
+    {
+      "model": "Gradient boosting",
+      "roc_auc": 0.9902962965409501,
+      "pr_auc": 0.9630409308718177,
+      "f1@0.50": 0.8762278978388998,
+      "capture_top_20pct": 0.6508106347840246
+    },
+    {
+      "model": "Baseline (no skill)",
+      "roc_auc": 0.5,
+      "pr_auc": 0.18137254901960784,
+      "f1@0.50": 0.0,
+      "capture_top_20pct": 0.09988137051941104
+    },
+    {
+      "model": "Recent-hotspots rule",
+      "roc_auc": NaN,
+      "pr_auc": NaN,
+      "f1@0.50": 0.8576709796672828,
+      "capture_top_20pct": 0.6480658742527505
+    }
+  ],
+  "holdout": {
+    "roc_auc": 0.9916981382097662,
+    "pr_auc": 0.9679729957749387,
+    "threshold": 0.8000000000000002,
+    "precision": 0.912,
+    "recall": 0.8837209302325582,
+    "f1": 0.8976377952755905,
+    "capture_top_20pct": 0.6133912199331248,
+    "capture_top_10pct": 0.4072106568870672,
+    "cells_flagged": 250,
+    "confusion_matrix": {
+      "tn": 1148,
+      "fp": 22,
+      "fn": 30,
+      "tp": 228
+    },
+    "lift_vs_recent_hotspots": 1.0059702812665843,
+    "precision_gain_vs_recent_hotspots": 0.06802836879432628,
+    "f1_gain_vs_recent_hotspots": 0.01615631379410898
+  },
+  "recent_hotspots_baseline": {
+    "precision": 0.8439716312056738,
+    "recall": 0.9224806201550387,
+    "f1": 0.8814814814814815,
+    "capture_top_20pct": 0.609750835940028
+  },
+  "top_features": [
+    {
+      "feature": "hist_mean",
+      "importance": 0.0357516729609753,
+      "std": 0.0018593872021493863
+    },
+    {
+      "feature": "roll_12",
+      "importance": 0.02385542966938319,
+      "std": 0.0011611368998627112
+    },
+    {
+      "feature": "roll_6",
+      "importance": 0.009432187106605783,
+      "std": 0.0010179421992236113
+    },
+    {
+      "feature": "lag_1",
+      "importance": 0.0070085470085470055,
+      "std": 0.0009677319438222701
+    },
+    {
+      "feature": "shoplifting_lag1",
+      "importance": 0.0017769827072153354,
+      "std": 0.00023267608661982456
+    },
+    {
+      "feature": "sin_month",
+      "importance": 0.0006771350957397893,
+      "std": 0.0002964874758758809
+    },
+    {
+      "feature": "roll_3",
+      "importance": 0.0005413105413105468,
+      "std": 0.0003030408085374513
+    },
+    {
+      "feature": "violent_crime_roll3",
+      "importance": 0.0005134830716226446,
+      "std": 0.0003733799559589412
+    },
+    {
+      "feature": "robbery_roll3",
+      "importance": 0.00044325183860072226,
+      "std": 0.00025620044588494485
+    },
+    {
+      "feature": "month_num",
+      "importance": 0.0004187371629232661,
+      "std": 0.00034189960176808605
+    }
+  ]
+}
